@@ -241,6 +241,23 @@ function handleGameAction(e) {
 }
 
 function commitRound() {
+    // Validation: Check if any player has no selected action (Win/Lose)
+    const unselected = state.players.filter(p => {
+        const pState = state.roundState[p.id];
+        return !pState || pState.type === 'none';
+    });
+
+    if (unselected.length > 0) {
+        const names = unselected.map(p => p.name).join(', ');
+        // Prompt user: OK to skip, Cancel to return
+        const allowSkip = confirm(
+            `Các người chơi sau chưa có kết quả:\n${names}\n\n` + 
+            `Nhấn OK để bỏ qua (không tính tiền).\n` + 
+            `Nhấn Cancel để quay lại chọn.`
+        );
+        if (!allowSkip) return;
+    }
+
     // Apply changes
     const transactionRecord = [];
     let someoneActed = false;
