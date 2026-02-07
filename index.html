@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Scorekeeper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Setup View -->
+        <section id="setup-view" class="view active">
+            <header>
+                <h1>♠️ Xì Dách Scorekeeper</h1>
+                <p>Thiết lập người chơi</p>
+            </header>
+            
+            <div class="player-input-list" id="player-input-list">
+                <!-- Dynamic Inputs go here -->
+                <div class="player-input-row" data-index="0">
+                    <input type="text" placeholder="Tên người chơi" class="input-name" value="">
+                    <input type="number" placeholder="Cược (k)" class="input-bet" value="10">
+                    <button class="btn-icon remove-player" aria-label="Xóa">×</button>
+                </div>
+                <div class="player-input-row" data-index="1">
+                    <input type="text" placeholder="Tên người chơi" class="input-name" value="">
+                    <input type="number" placeholder="Cược (k)" class="input-bet" value="10">
+                    <button class="btn-icon remove-player" aria-label="Xóa">×</button>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-add-player" class="btn-secondary">+ Thêm người chơi</button>
+                <button id="btn-start-game" class="btn-primary">Bắt đầu chơi</button>
+            </div>
+        </section>
+
+        <!-- Game View -->
+        <section id="game-view" class="view hidden">
+            <header class="game-header">
+                <div class="round-info">
+                    <span class="label">Ván bài</span>
+                    <span class="value" id="round-number">1</span>
+                </div>
+                <!-- Global Dealer Controls -->
+                <div class="dealer-controls">
+                    <span class="label">Cái Ăn Hết:</span>
+                    <div class="dealer-actions-row">
+                        <button class="btn-global" data-action="global-win-1">x1</button>
+                        <button class="btn-global" data-action="global-win-2">x2</button>
+                        <button class="btn-global" data-action="global-win-3">x3</button>
+                    </div>
+                </div>
+                <button id="btn-history" class="btn-text">Lịch sử</button>
+            </header>
+
+            <div class="players-grid" id="players-grid">
+                <!-- Player Cards will be injected here -->
+            </div>
+
+            <footer class="game-footer">
+                <button id="btn-next-round" class="btn-primary full-width">Qua ván kế tiếp</button>
+                <button id="btn-finish-game" class="btn-danger-text">Tổng kết & Nghỉ chơi</button>
+            </footer>
+        </section>
+
+        <!-- History View (Modal) -->
+        <div id="history-modal" class="modal hidden">
+            <div class="modal-content">
+                <header>
+                    <h2>Lịch sử đấu</h2>
+                    <button id="btn-close-history" class="btn-icon">×</button>
+                </header>
+                <div id="history-list" class="history-list">
+                    <!-- History items -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Modal -->
+        <div id="summary-modal" class="modal hidden">
+            <div class="modal-content">
+                <header>
+                    <h2>Tổng Kết Tiền</h2>
+                    <button id="btn-close-summary" class="btn-icon">×</button>
+                </header>
+                <div class="summary-content">
+                    <div id="summary-list" class="history-list">
+                        <!-- Summary items -->
+                    </div>
+                    <div class="summary-total" id="summary-dealer-total">
+                        <!-- Dealer Total -->
+                    </div>
+                </div>
+                <footer style="padding: 16px;">
+                    <button id="btn-confirm-reset" class="btn-primary full-width" style="background:var(--danger)">Xóa tất cả & Chơi mới</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
